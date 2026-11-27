@@ -100,6 +100,16 @@ class ModelSetupDialog(QDialog):
         row.addWidget(self.mirror, 1)
         lay.addLayout(row)
 
+        row2 = QHBoxLayout()
+        row2.addWidget(QLabel('下载并发'))
+        self.workers = QComboBox()
+        self.workers.addItems(['平衡 12 线程（推荐）', '极速 24 线程（网络好时更快）', '省流 6 线程（被限流时用）'])
+        row2.addWidget(self.workers, 1)
+        self.hint_thread = QLabel('')
+        self.hint_thread.setObjectName('sub')
+        row2.addWidget(self.hint_thread)
+        lay.addLayout(row2)
+
         self.bar = QProgressBar()
         self.bar.setRange(0, 1000)
         self.bar.setValue(0)
@@ -141,7 +151,9 @@ class ModelSetupDialog(QDialog):
         self.btn_start.setEnabled(False)
         self.btn_later.setEnabled(False)
         self.log.appendPlainText('开始下载，请保持网络…')
-        args = [DOWNLOADER, '--mirror', 'hf' if self.mirror.currentIndex() == 0 else 'official']
+        workers = [12, 24, 6][self.workers.currentIndex()]
+        args = [DOWNLOADER, '--mirror', 'hf' if self.mirror.currentIndex() == 0 else 'official',
+                '--workers', str(workers)]
         self.proc = QProcess(self)
         self.proc.setProcessChannelMode(QProcess.SeparateChannels)
         self.proc.readyReadStandardOutput.connect(self.on_out)

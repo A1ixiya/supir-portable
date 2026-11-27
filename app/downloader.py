@@ -108,6 +108,17 @@ def fetch_curl(url, a, b, path):
     return False
 
 
+_TL = threading.local()
+
+
+def _session():
+    if not hasattr(_TL, 's'):
+        s = requests.Session()
+        s.headers.update({'Accept-Encoding': 'identity', 'Connection': 'keep-alive'})
+        _TL.s = s
+    return _TL.s
+
+
 def fetch(url, a, b, path, tries=8, timeout=120):
     need = b - a + 1
     if os.path.exists(path) and os.path.getsize(path) == need:
@@ -118,9 +129,8 @@ def fetch(url, a, b, path, tries=8, timeout=120):
         tmp = path + '.tmp'
         got = 0
         try:
-            with requests.get(url, headers={'Range': 'bytes=%d-%d' % (a, b),
-                                            'Accept-Encoding': 'identity'},
-                              stream=True, timeout=(20, timeout)) as r:
+            with _session().get(url, headers={'Range': 'bytes=%d-%d' % (a, b)},
+                                  stream=True, timeout=(20, timeout)) as r:
                 if r.status_code not in (200, 206):
                     raise RuntimeError('HTTP %s' % r.status_code)
                 with open(tmp, 'wb') as f:
@@ -218,7 +228,7 @@ def main():
     ap.add_argument('--mirror', choices=['auto', 'hf', 'official'], default='auto')
     ap.add_argument('--only', nargs='*', default=None)
     ap.add_argument('--keep-ckpt', action='store_true')
-    ap.add_argument('--workers', type=int, default=6)
+    ap.add_argument('--workers', type=int, default=12, help='并发连接数：6 省流 / 12 平衡 / 24 极速')
     args = ap.parse_args()
 
     rep = Reporter()
