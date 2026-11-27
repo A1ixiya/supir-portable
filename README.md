@@ -88,7 +88,7 @@ SUPIR\                       ← 上游源码（+ 本项目补丁）
 ## 四、从源码运行（开发用）
 
 ```powershell
-git clone <this-repo> supir-portable
+git clone https://github.com/A1ixiya/supir-portable.git
 cd supir-portable
 
 # 1) 拉上游 SUPIR 源码（本仓库只放客户端）
