@@ -1,0 +1,31 @@
+# 模型权重 / 运行时（绝对不要提交）
+SUPIR/weights/
+SUPIR/weights/*.safetensors
+SUPIR/weights/*.ckpt
+*.safetensors
+*.ckpt
+*.bin
+*.pth
+runtime/
+发布/
+打包版/
+rtx超分/
+*.zip
+*.7z
+*.rar
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 本地配置与输出
+supir_out/
+*.log
+.env
+
+# IDE
+.idea/
+.vscode/

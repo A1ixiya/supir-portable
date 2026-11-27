@@ -1,0 +1,37 @@
+NOTICE
+======
+
+This repository contains ONLY client/UI code and scripts. It does NOT contain
+any model weights.
+
+Model weights used at runtime are downloaded by the user from their official
+sources and are governed by their own licenses:
+
+1) SUPIR (v0Q / v0F)
+   Owner : SupPixel Pty Ltd (https://github.com/Fanghua-Yu/SUPIR)
+   Terms : proprietary. The LICENSE explicitly reserves all rights to the
+           neural-network components (weights): use, copy, modify, distribute
+           or create derivative works requires express written permission.
+           The README additionally restricts the software to non-commercial
+           use. See THIRD_PARTY_LICENSES/SUPIR-LICENSE.txt.
+   => This project NEVER redistributes SUPIR weights.
+
+2) SDXL base 1.0 (sd_xl_base_1.0_0.9vae.safetensors)
+   Owner : Stability AI
+   Terms : CreativeML Open RAIL++-M. Redistribution is allowed with the
+           license attached and its use restrictions passed on.
+
+3) OpenAI CLIP ViT-L/14
+   Owner : OpenAI
+   Terms : MIT (upstream repository).
+
+4) LAION OpenCLIP ViT-bigG/14
+   Owner : LAION
+   Terms : MIT (per the model card on Hugging Face).
+
+This project is NOT affiliated with, endorsed by, or sponsored by SupPixel,
+Stability AI, OpenAI or LAION. All trademarks belong to their respective
+owners.
+
+If you are the rights holder of any component and want a mention changed or
+removed, please open an issue.

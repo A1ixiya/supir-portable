@@ -1,0 +1,26 @@
+# 依赖
+torch>=2.7
+torchvision
+numpy<2
+pillow
+opencv-python-headless
+scipy
+tqdm
+einops
+omegaconf
+pyyaml
+safetensors
+transformers==4.44.2
+tokenizers
+sentencepiece
+accelerate
+diffusers==0.25.1
+k-diffusion
+open-clip-torch==2.24.0
+ftfy
+regex
+pytorch-lightning
+torchmetrics
+"setuptools<81"
+PySide6-Essentials
+requests
