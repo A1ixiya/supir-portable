@@ -55,7 +55,7 @@ class Reporter(threading.Thread):
             if p != self.last:
                 el = max(time.time() - self.t0, 0.1)
                 sp = STATE['done'] / el / 1024 / 1024
-                remain = (STATE['total'] - STATE['done']) / max(sp, 0.01) / 60
+                remain = (STATE['total'] - STATE['done']) / max(sp * 1024 * 1024, 1) / 60
                 emit('PROG', p=p,
                      msg='%s  %.2f / %.2f GB' % (STATE['phase'], STATE['done'] / GB, STATE['total'] / GB),
                      speed='%.1f MB/s' % sp, eta='剩余 %.0f 分钟' % remain)
