@@ -16,6 +16,30 @@
 
 ![界面](docs/screenshot.png)
 
+**它和别的 SUPIR 方案有什么不同**（完整对比见 [docs/compare.md](docs/compare.md)）
+
+| | 本项目 | ComfyUI-SUPIR | 官方 Gradio | suppixel.ai |
+|---|---|---|---|---|
+| 双击即用 | ✅ | ❌ 先装 ComfyUI | ❌ 要配 Python | ✅ |
+| 数据不上传 | ✅ | ✅ | ✅ | ❌ 要上传 |
+| 中文界面 / 拖拽 / 真进度条 | ✅ | 部分 | ❌ | ❌ |
+| 免费 | ✅ | ✅ | ✅ | 💰 付费 |
+
+**文档**
+
+| 文档 | 内容 |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | 架构、11 步推理流程、模型构成与参数量、采样参数、进度条实现 |
+| [docs/models.md](docs/models.md) | 权重从哪来、放到哪、怎么校验、怎么转 fp16 |
+| [docs/patches.md](docs/patches.md) | 上游 SUPIR 需要打的三个补丁 |
+| [docs/compare.md](docs/compare.md) | 与其它方案的对比、已知不足 |
+| [CHANGELOG.md](CHANGELOG.md) | 更新记录 |
+
+**状态**：核心链路（客户端 + 推理 + 出图）已在 RTX 5070 12 GB 上实测通过；
+首次全量下载 22.48 GB 的端到端流程正在做完整验证，遇到问题请开 Issue。
+
+---
+
 > ### ⚠️ 本仓库不含任何模型权重
 > 权重有 20 GB，且 SUPIR 权重是 SupPixel Pty Ltd 的**专有资产**（不能随仓库分发）。
 > 首次启动客户端会弹出**下载向导**自动拉取；也可以手动下载后放进 `SUPIR/weights/`。
